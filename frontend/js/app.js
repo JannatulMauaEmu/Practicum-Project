@@ -17,8 +17,10 @@ const api = async (path, opts = {}) => {
 
     let res;
 
-    try {
-        res = await fetch(path, { ...opts, headers });
+    try {res = await fetch(
+    `https://internmatch-api-z7cw.onrender.com${path}`,
+    { ...opts, headers }
+);
     } catch (error) {
         throw new Error('Unable to connect to the server. Make sure the FastAPI server is running.');
     }
